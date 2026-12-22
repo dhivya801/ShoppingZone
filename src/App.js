@@ -10,11 +10,9 @@ import {
     CardMedia,
     CardContent,
     Button,
-    Box,
-    Paper,
-    Divider,
-    Chip
+    Box
 } from '@mui/material';
+
 import Header from './Header';
 import Footer from './Footer';
 import Home, { trendingProducts } from './Home';
@@ -25,7 +23,9 @@ import Login from './Login';
 import AdminDashboard from './AdminDashboard';
 import Category from './Category';
 import OrderTracking from './OrderTracking';
-const API = 'http://localhost:5000';
+
+const API = 'https://shoppingzone-backend-i9u5.onrender.com';
+
 const getUserStorageKey = (user) => {
     if (!user) {
         return 'shopease_guest';
@@ -41,10 +41,10 @@ const getSavedItems = (key) => {
     } catch (error) {
         return [];
     }
-}
+};
 
 const Wishlist = ({ wishlist, removeFromWishlist, addToCart }) => {
-return (
+    return (
         <Container maxWidth="lg" sx={{ py: 4 }}>
 
             <Typography variant="h4" fontWeight="bold" mb={3}>
@@ -138,7 +138,9 @@ return (
 function App() {
 
     const navigate = useNavigate();
+
     const [products, setProducts] = useState([]);
+
     const [currentUser, setCurrentUser] = useState(() => {
         try {
             return JSON.parse(localStorage.getItem('shopease_user')) || null;
@@ -149,6 +151,7 @@ function App() {
 
     const [cart, setCart] = useState(() => {
         let user = null;
+
         try {
             user = JSON.parse(localStorage.getItem('shopease_user')) || null;
         } catch (error) {
@@ -158,7 +161,6 @@ function App() {
         const key = getUserStorageKey(user);
 
         return getSavedItems(`shopease_cart_${key}`);
-
     });
 
     const [wishlist, setWishlist] = useState(() => {
@@ -178,6 +180,7 @@ function App() {
     });
 
     const [orders, setOrders] = useState([]);
+
     useEffect(() => {
 
         const updateUser = () => {
@@ -218,6 +221,7 @@ function App() {
         );
 
     }, [cart, currentUser]);
+
     useEffect(() => {
 
         const key = getUserStorageKey(currentUser);
@@ -252,7 +256,8 @@ function App() {
             console.log('Product seeding error:', err);
 
         }
-         try {
+
+        try {
 
             const res = await axios.get(`${API}/add`);
 
@@ -270,7 +275,6 @@ function App() {
 
     }, []);
 
-
     useEffect(() => {
         getProducts();
     }, [getProducts]);
@@ -284,7 +288,8 @@ function App() {
             return;
 
         }
-try {
+
+        try {
 
             const res = await axios.get(`${API}/orders`);
 
@@ -309,7 +314,6 @@ try {
         }
 
     }, [currentUser]);
-
 
     useEffect(() => {
         getUserOrders();
@@ -347,7 +351,8 @@ try {
     };
 
     const removeFromCart = (id) => {
-setCart((prevCart) =>
+
+        setCart((prevCart) =>
             prevCart.filter((item) => (item._id || item.id) !== id)
         );
 
@@ -384,6 +389,7 @@ setCart((prevCart) =>
         });
 
     };
+
     const removeFromWishlist = (id) => {
 
         setWishlist((prevWishlist) =>
@@ -415,7 +421,6 @@ setCart((prevCart) =>
         0
     );
 
-
     return (
 
         <>
@@ -426,7 +431,6 @@ setCart((prevCart) =>
                 user={currentUser}
                 onLogout={handleLogout}
             />
-
 
             <Routes>
 
@@ -440,7 +444,9 @@ setCart((prevCart) =>
                             cartCount={cartCount}
                         />
                     }
-                /><Route
+                />
+
+                <Route
                     path="/shop"
                     element={
                         <Shop
@@ -464,6 +470,7 @@ setCart((prevCart) =>
                         />
                     }
                 />
+
                 <Route
                     path="/wishlist"
                     element={
@@ -474,12 +481,14 @@ setCart((prevCart) =>
                         />
                     }
                 />
+
                 <Route
                     path="/add-product"
                     element={
                         <AddProduct onProductAdded={getProducts} />
                     }
                 />
+
                 <Route
                     path="/cart"
                     element={
@@ -500,12 +509,10 @@ setCart((prevCart) =>
                     }
                 />
 
-
-            
-<Route
-    path="/track-order"
-    element={<OrderTracking />}
-/>
+                <Route
+                    path="/track-order"
+                    element={<OrderTracking />}
+                />
 
                 <Route
                     path="/login"
@@ -519,6 +526,7 @@ setCart((prevCart) =>
                         />
                     }
                 />
+
                 <Route
                     path="/profile"
                     element={
@@ -538,7 +546,6 @@ setCart((prevCart) =>
                 />
 
             </Routes>
-
 
             <Footer />
 

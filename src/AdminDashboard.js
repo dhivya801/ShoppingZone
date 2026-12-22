@@ -17,7 +17,7 @@ import {
     Close
 } from '@mui/icons-material';
 import './AdminDashboard.css';
-const API = 'http://localhost:5000/';
+const API = ' https://shoppingzone-backend-i9u5.onrender.com';
 const deliveryStatuses = [
     'Order Received',
     'Processing',
@@ -209,23 +209,7 @@ setEditOpen(true);
 
     const totalProducts = products.length;
     const totalOrders = orders.length;
-const totalRevenue = orders.reduce((total, order) => {
-        return total + Number(order.totalPrice || 0);
-    }, 0);
 
-    const deliveredOrders = orders.filter(
-        order => order.deliveryProgress === 'Delivered'
-    ).length;
-
-    const getStatusColor = (status) => {
-        if (status === 'Delivered' || status === 'Paid') return 'success';
-        if (status === 'Cancelled' || status === 'Failed') return 'error';
-        if (status === 'Dispatched' || status === 'Out for Delivery') return 'info';
-        if (status === 'Processing') return 'warning';
-
-        return 'default';
-
-    };
 
     return (
         <Box className="admin-page">

@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 
@@ -7,11 +8,11 @@ import {
     FiShoppingBag,
     FiHeart,
     FiShield,
-    FiTruck,
     FiLogOut
 } from 'react-icons/fi';
 
 import './Header.css';
+
 const Header = ({
     cartCount = 0,
     wishlistCount = 0,
@@ -34,12 +35,13 @@ const Header = ({
     return (
         <>
             <div className="scroll-container">
-                <marquee>
+                <div className="announcement-text">
                     Free shipping. Easy Exchange Available. 200/- Advanced Required for Confirmation
-                </marquee>
+                </div>
             </div>
 
             <div className="header-container">
+
                 <div className="logo-container">
                     <Link to="/">
                         <img
@@ -57,6 +59,7 @@ const Header = ({
                 </div>
 
                 <div className="icons">
+
                     <form onSubmit={handleSearch} className="search-box">
                         <input
                             type="text"
@@ -80,13 +83,7 @@ const Header = ({
                                 type="button"
                                 onClick={onLogout}
                                 title="Logout"
-                                style={{
-                                    border: 'none',
-                                    background: 'transparent',
-                                    cursor: 'pointer',
-                                    color: 'inherit',
-                                    fontSize: '20px'
-                                }}
+                                className="header-logout"
                             >
                                 <FiLogOut />
                             </button>
@@ -123,8 +120,6 @@ const Header = ({
                         <FiShield />
                     </Link>
 
-                    
-                   
                 </div>
             </div>
         </>
