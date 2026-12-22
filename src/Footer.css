@@ -1,0 +1,109 @@
+.footer {
+    background: #171217;
+    color: #ffffff;
+    padding: 55px 0 20px;
+    margin-top: 50px;
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #ff70ad;
+    margin-bottom: 15px;
+}
+
+.footer-logo svg {
+    font-size: 32px;
+}
+
+.footer-logo h5 {
+    font-weight: 800;
+}
+
+.footer-description {
+    color: #bdb5bd;
+    font-size: 14px !important;
+    line-height: 1.8 !important;
+    max-width: 300px;
+}
+
+.footer-heading {
+    color: #ff70ad;
+    font-size: 17px !important;
+    font-weight: 700 !important;
+    margin-bottom: 18px !important;
+}
+
+.footer-link {
+    display: block;
+    color: #d5cdd5;
+    text-decoration: none;
+    font-size: 14px;
+    margin-bottom: 13px;
+    transition: 0.3s;
+}
+
+.footer-link:hover {
+    color: #ff70ad;
+    padding-left: 5px;
+}
+
+.footer-social {
+    display: flex;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.footer-social .MuiIconButton-root {
+    color: #ffffff;
+    background: #302630;
+    transition: 0.3s;
+}
+
+.footer-social .MuiIconButton-root:hover {
+    color: #ffffff;
+    background: #e84b91;
+}
+
+.footer-contact {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #d5cdd5;
+    margin-bottom: 15px;
+}
+
+.footer-contact svg {
+    color: #ff70ad;
+}
+
+.footer-contact p {
+    font-size: 14px;
+}
+
+.footer-bottom {
+    border-top: 1px solid #403640;
+    margin-top: 40px;
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.footer-bottom p {
+    color: #a99fa9;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .footer {
+        padding: 40px 0 20px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+}

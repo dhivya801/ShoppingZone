@@ -1,0 +1,56 @@
+
+.order-tracking-page {
+    min-height: 100vh;
+    padding: 45px 20px;
+    background: #f8f8fa;
+}
+
+.order-tracking-container {
+    max-width: 850px;
+    margin: auto;
+}
+
+.order-tracking-card {
+    padding: 30px !important;
+    border-radius: 16px !important;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05) !important;
+}
+
+.order-tracking-title {
+    font-size: 25px !important;
+    font-weight: 800 !important;
+    color: #111;
+}
+
+.order-tracking-stepper {
+    margin: 35px 0;
+}
+
+.order-tracking-stepper .MuiStepIcon-root.Mui-active {
+    color: #e91e63;
+}
+
+.order-tracking-stepper .MuiStepIcon-root.Mui-completed {
+    color: #20a56b;
+}
+
+.order-tracking-info {
+    padding: 20px;
+    background: #fff5f8;
+    border-radius: 12px;
+    margin-top: 25px;
+}
+
+@media (max-width: 600px) {
+    .order-tracking-page {
+        padding: 20px 12px;
+    }
+
+    .order-tracking-card {
+        padding: 18px !important;
+    }
+
+    .order-tracking-stepper {
+        overflow-x: auto;
+    }
+}
