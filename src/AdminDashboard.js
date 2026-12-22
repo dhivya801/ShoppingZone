@@ -17,7 +17,7 @@ import {
     Close
 } from '@mui/icons-material';
 import './AdminDashboard.css';
-const API = ' https://shoppingzone-backend-i9u5.onrender.com';
+const API = "https://shoppingzone-backend-i9u5.onrender.com"
 const deliveryStatuses = [
     'Order Received',
     'Processing',
