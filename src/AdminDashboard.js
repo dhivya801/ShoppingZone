@@ -209,6 +209,30 @@ setEditOpen(true);
 
     const totalProducts = products.length;
     const totalOrders = orders.length;
+    const getStatusColor = (status) => {
+    switch (status) {
+        case 'Delivered':
+        case 'Paid':
+            return 'success';
+
+        case 'Processing':
+        case 'Dispatched':
+        case 'Out for Delivery':
+            return 'info';
+
+        case 'Cancelled':
+        case 'Failed':
+            return 'error';
+
+        case 'Refunded':
+            return 'secondary';
+
+        case 'Pending':
+        case 'Order Received':
+        default:
+            return 'warning';
+    }
+};
 
 
     return (
